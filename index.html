@@ -28,7 +28,6 @@
     .login-stage-wrap {
       width: 100%;
       min-height: 100vh;
-      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -39,9 +38,7 @@
     .login-stage {
       position: relative;
       width: min(100vw, calc(100vh * 2730 / 1536));
-      width: min(100vw, calc(100dvh * 2730 / 1536));
       aspect-ratio: 2730 / 1536;
-      container-type: inline-size;
       user-select: none;
       overflow: hidden;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
@@ -337,11 +334,11 @@
       top: 34.5%;
       max-width: 24%;
       background: rgba(254, 252, 232, 0.96);
-      border: clamp(1px, 0.18cqw, 2.5px) solid #4d7c0f;
+      border: 2.5px solid #4d7c0f;
       color: #1e3a1e;
       padding: 0.8% 1.2%;
-      border-radius: 1.2cqw;
-      font-size: clamp(4px, 1.05cqw, 16px);
+      border-radius: 16px;
+      font-size: clamp(10px, 1.05vw, 15px);
       font-weight: 600;
       line-height: 1.35;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
@@ -360,13 +357,13 @@
     .robot-speech::after {
       content: '';
       position: absolute;
-      left: -0.55cqw;
-      bottom: 1cqw;
-      width: 1cqw;
-      height: 1cqw;
+      left: -8px;
+      bottom: 14px;
+      width: 14px;
+      height: 14px;
       background: #fefce8;
-      border-left: clamp(1px, 0.18cqw, 2.5px) solid #4d7c0f;
-      border-bottom: clamp(1px, 0.18cqw, 2.5px) solid #4d7c0f;
+      border-left: 2.5px solid #4d7c0f;
+      border-bottom: 2.5px solid #4d7c0f;
       transform: rotate(45deg);
     }
 
@@ -377,11 +374,11 @@
       right: 1.8%;
       z-index: 12;
       background: rgba(255, 251, 235, 0.88);
-      border: clamp(1px, 0.15cqw, 2px) solid #a16207;
+      border: 2px solid #a16207;
       color: #713f12;
       border-radius: 9999px;
       padding: 0.45% 1.0%;
-      font-size: clamp(4px, 0.95cqw, 15px);
+      font-size: clamp(10px, 0.95vw, 14px);
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
@@ -406,7 +403,7 @@
       background: transparent;
       color: #3f2a18;
       font-weight: 600;
-      font-size: clamp(5px, 1.35cqw, 22px);
+      font-size: clamp(11px, 1.35vw, 20px);
       padding: 0 1.4%;
       z-index: 8;
       transition: background-color 0.15s ease, box-shadow 0.15s ease;
@@ -498,13 +495,20 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: clamp(8px, 1.7cqw, 22px);
+      min-height: 480px;
+      border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 22px 50px rgba(20, 48, 18, 0.28);
-      border: clamp(2px, 0.32cqw, 4px) solid #4e7c2d;
-      container-type: inline-size;
+      border: 4px solid #4e7c2d;
       background: #87ceeb;
       user-select: none;
+    }
+
+    @media (max-width: 900px) {
+      .r1-stage {
+        aspect-ratio: auto;
+        min-height: 680px;
+      }
     }
 
     .r1-bg {
@@ -512,7 +516,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: cover;
       pointer-events: none;
     }
 
@@ -521,54 +525,47 @@
       position: relative;
       z-index: 20;
       display: flex;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6cqw;
-      padding: 0.95cqw 1.4cqw 0.45cqw;
-    }
-
-    .r1-hud > div:first-child {
-      gap: 0.7cqw !important;
-      flex-wrap: nowrap !important;
+      gap: 8px;
+      padding: 12px 18px 6px;
     }
 
     .r1-game-title {
       font-weight: 900;
-      font-size: 1.95cqw;
-      letter-spacing: 0.04cqw;
+      font-size: clamp(16px, 2vw, 26px);
+      letter-spacing: 0.5px;
       color: #fef08a;
-      white-space: nowrap;
       text-shadow:
-        -0.14cqw -0.14cqw 0 #2f5e16,
-         0.14cqw -0.14cqw 0 #2f5e16,
-        -0.14cqw  0.14cqw 0 #2f5e16,
-         0.14cqw  0.14cqw 0 #2f5e16,
-         0px 0.3cqw 0.6cqw rgba(0, 0, 0, 0.35);
+        -2px -2px 0 #2f5e16,
+         2px -2px 0 #2f5e16,
+        -2px  2px 0 #2f5e16,
+         2px  2px 0 #2f5e16,
+         0px  4px 8px rgba(0, 0, 0, 0.35);
     }
 
     .r1-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.45cqw;
-      padding: 0.45cqw 1.05cqw;
-      border-radius: 1.1cqw;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 14px;
       font-weight: 800;
-      font-size: 1.15cqw;
-      white-space: nowrap;
-      box-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.16);
+      font-size: clamp(12px, 1.15vw, 15px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     }
 
     .r1-pill-round {
       background: linear-gradient(180deg, #65a30d 0%, #3f7818 100%);
       color: #ffffff;
-      border: clamp(1px, 0.22cqw, 3px) solid #7c4a21;
+      border: 3px solid #7c4a21;
     }
 
     .r1-pill-cream {
       background: linear-gradient(180deg, #fffdf4 0%, #f5ebd1 100%);
       color: #4b3319;
-      border: clamp(1px, 0.16cqw, 2px) solid #d6be8a;
+      border: 2px solid #d6be8a;
     }
 
     .r1-star {
@@ -586,19 +583,19 @@
 
     .r1-progress-card {
       background: rgba(255, 252, 240, 0.94);
-      border: clamp(1px, 0.16cqw, 2px) solid #c9b27c;
-      border-radius: 1.1cqw;
-      padding: 0.4cqw 0.95cqw;
-      box-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.14);
-      min-width: 17.5cqw;
+      border: 2px solid #c9b27c;
+      border-radius: 14px;
+      padding: 5px 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      min-width: 220px;
     }
 
     .r1-progress-track {
-      height: 0.62cqw;
+      height: 8px;
       background: #e5dec9;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 0.3cqw;
+      margin-bottom: 4px;
       border: 1px solid #cbbf9b;
     }
 
@@ -614,11 +611,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.3cqw;
-      font-size: 0.86cqw;
+      gap: 4px;
+      font-size: 11px;
       font-weight: 700;
       color: #6b5638;
-      white-space: nowrap;
     }
 
     .r1-stage-labels span.active {
@@ -633,15 +629,23 @@
       display: grid;
       grid-template-columns: 43% 57%;
       align-items: stretch;
-      height: calc(100% - 7.2cqw);
-      padding: 0.3cqw 1.4cqw 2.2cqw;
-      gap: 0.95cqw;
+      height: calc(100% - 96px);
+      padding: 4px 18px 28px;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .r1-body {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding-bottom: 42px;
+      }
     }
 
     /* Left farm column */
     .r1-farm-col {
       position: relative;
-      height: 100%;
+      min-height: 290px;
     }
 
     .r1-resource-panel {
@@ -651,52 +655,47 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.45cqw;
+      gap: 6px;
       z-index: 25;
     }
 
     .r1-resource-pill {
       background: rgba(255, 253, 244, 0.94);
-      border: clamp(1px, 0.16cqw, 2px) solid #84a955;
+      border: 2px solid #84a955;
       border-radius: 999px;
-      padding: 0.32cqw 0.95cqw;
-      font-size: 0.98cqw;
+      padding: 4px 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #2f5118;
-      box-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
       white-space: nowrap;
     }
 
     .r1-bubbles {
       display: flex;
-      gap: 0.8cqw;
+      gap: 10px;
     }
 
     .r1-bubble {
-      width: 4.4cqw;
-      height: 4.4cqw;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.92), rgba(220,247,255,0.72));
-      border: clamp(1px, 0.16cqw, 2px) solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 0.45cqw 1.1cqw rgba(0, 0, 0, 0.16), inset 0 -0.3cqw 0.6cqw rgba(56, 189, 248, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16), inset 0 -4px 8px rgba(56, 189, 248, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.82cqw;
+      font-size: 10.5px;
       font-weight: 800;
       color: #1e3a2f;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .r1-bubble span:first-child {
-      font-size: 1.55cqw;
-      line-height: 1;
-    }
-
     .r1-bubble.active-pour {
-      transform: scale(1.18) translateY(-0.3cqw);
-      box-shadow: 0 0 1.4cqw rgba(56, 189, 248, 0.85);
+      transform: scale(1.18) translateY(-4px);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
     }
 
     /* Py name badge & speech bubble */
@@ -708,11 +707,11 @@
       background: #2f6b2f;
       color: #fff;
       font-weight: 800;
-      font-size: 1.02cqw;
-      padding: 0.24cqw 1.1cqw;
-      border-radius: 0.8cqw;
-      border: clamp(1px, 0.16cqw, 2px) solid #a7f3d0;
-      box-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.25);
+      font-size: 13px;
+      padding: 3px 14px;
+      border-radius: 10px;
+      border: 2px solid #a7f3d0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
       z-index: 25;
     }
 
@@ -720,17 +719,17 @@
       position: absolute;
       left: 56%;
       top: 4%;
-      transform: translateX(-50%) translateY(0.45cqw);
+      transform: translateX(-50%) translateY(6px);
       background: #ffffff;
       color: #1e3a2f;
-      border: clamp(1px, 0.16cqw, 2px) solid #4ade80;
-      border-radius: 1.1cqw;
-      padding: 0.48cqw 0.85cqw;
-      font-size: 0.94cqw;
+      border: 2px solid #4ade80;
+      border-radius: 14px;
+      padding: 6px 11px;
+      font-size: 12px;
       font-weight: 700;
-      max-width: 16.5cqw;
+      max-width: 210px;
       text-align: center;
-      box-shadow: 0 0.6cqw 1.4cqw rgba(0, 0, 0, 0.16);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
@@ -748,13 +747,24 @@
       left: 19.7%;
       bottom: 23.8%;
       transform: translate(-50%, 6.7%);
-      width: 24.5cqw;
-      height: 26cqw;
+      width: clamp(225px, 24.5vw, 315px);
+      height: clamp(238px, 26vw, 335px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: none;
       z-index: 22;
+    }
+
+    @media (max-width: 900px) {
+      .r1-plant-anchor {
+        left: 24%;
+        top: 145px;
+        bottom: auto;
+        transform: translate(-50%, 0);
+        width: 215px;
+        height: 230px;
+      }
     }
 
     .r1-plant-svg {
@@ -807,11 +817,11 @@
       left: 50%;
       bottom: 1%;
       width: 58%;
-      height: 1.1cqw;
+      height: 14px;
       transform: translateX(-50%) scale(0.4);
       border-radius: 50%;
-      border: clamp(1px, 0.16cqw, 2px) solid rgba(125, 211, 252, 0.72);
-      box-shadow: 0 0 0.6cqw rgba(134, 239, 172, 0.45);
+      border: 2px solid rgba(125, 211, 252, 0.72);
+      box-shadow: 0 0 8px rgba(134, 239, 172, 0.45);
       opacity: 0;
       pointer-events: none;
       z-index: 1;
@@ -834,7 +844,7 @@
       object-fit: contain;
       object-position: bottom center;
       transform-origin: 50% 95%;
-      filter: drop-shadow(0 0.45cqw 0.8cqw rgba(0, 0, 0, 0.24));
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.24));
       user-select: none;
       -webkit-user-drag: none;
     }
@@ -893,11 +903,11 @@
 
     .r1-pollen {
       position: absolute;
-      width: 0.55cqw;
-      height: 0.55cqw;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: radial-gradient(circle, #fef9c3 0%, #86efac 68%, transparent 100%);
-      box-shadow: 0 0 0.6cqw rgba(254, 240, 138, 0.85);
+      box-shadow: 0 0 8px rgba(254, 240, 138, 0.85);
       pointer-events: none;
       animation: pollenDrift 1.45s ease-out forwards;
     }
@@ -926,15 +936,15 @@
       bottom: 4%;
       transform: translateX(-50%);
       background: rgba(62, 37, 17, 0.88);
-      border: clamp(1px, 0.16cqw, 2px) solid #b47b44;
-      border-radius: 0.8cqw;
-      padding: 0.4cqw 0.85cqw;
+      border: 2px solid #b47b44;
+      border-radius: 10px;
+      padding: 5px 11px;
       color: #fef3c7;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.86cqw;
+      font-size: 11px;
       line-height: 1.38;
       text-align: center;
-      box-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.32);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
       z-index: 26;
       white-space: nowrap;
     }
@@ -954,26 +964,26 @@
 
     .r1-drop {
       position: absolute;
-      font-size: 1.55cqw;
+      font-size: 20px;
       animation: dropArc 0.85s ease-in forwards;
     }
 
     @keyframes dropArc {
       0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
       20% { opacity: 1; }
-      100% { transform: translate(5cqw, 9.5cqw) scale(1.1); opacity: 0; }
+      100% { transform: translate(65px, 125px) scale(1.1); opacity: 0; }
     }
 
     .r1-sparkle {
       position: absolute;
-      font-size: 1.4cqw;
+      font-size: 18px;
       animation: sparkleRise 1s ease-out forwards;
     }
 
     @keyframes sparkleRise {
-      0% { transform: translateY(0.8cqw) scale(0.5); opacity: 0; }
+      0% { transform: translateY(10px) scale(0.5); opacity: 0; }
       30% { opacity: 1; }
-      100% { transform: translateY(-3.8cqw) scale(1.25); opacity: 0; }
+      100% { transform: translateY(-48px) scale(1.25); opacity: 0; }
     }
 
     /* Right Wooden Question Board */
@@ -982,34 +992,34 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding-top: 1.1cqw;
+      padding-top: 14px;
     }
 
     .r1-board-banner {
       align-self: center;
       background: linear-gradient(180deg, #68a347 0%, #4b832d 100%);
-      border: clamp(1px, 0.24cqw, 3px) solid #2f5819;
-      border-radius: 1.4cqw;
-      padding: 0.62cqw 2cqw;
+      border: 3px solid #2f5819;
+      border-radius: 18px;
+      padding: 8px 26px;
       text-align: center;
       color: #ffffff;
-      box-shadow: 0 0.45cqw 1.1cqw rgba(0, 0, 0, 0.22);
-      margin-bottom: -1.25cqw;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+      margin-bottom: -16px;
       z-index: 5;
       position: relative;
     }
 
     .r1-board-banner h2 {
       margin: 0;
-      font-size: 1.5cqw;
+      font-size: clamp(15px, 1.5vw, 20px);
       font-weight: 900;
-      letter-spacing: 0.03cqw;
-      text-shadow: 0 0.16cqw 0.24cqw rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
     }
 
     .r1-board-banner p {
-      margin: 0.16cqw 0 0;
-      font-size: 1cqw;
+      margin: 2px 0 0;
+      font-size: clamp(11.5px, 1vw, 13.5px);
       font-weight: 700;
       color: #ecfccb;
     }
@@ -1018,54 +1028,54 @@
       background: repeating-linear-gradient(
         180deg,
         #c58a52 0px,
-        #c58a52 3.6cqw,
-        #b87c44 3.6cqw,
-        #b87c44 3.85cqw
+        #c58a52 46px,
+        #b87c44 46px,
+        #b87c44 49px
       );
-      border: clamp(2px, 0.45cqw, 6px) solid #598938;
-      border-radius: 2cqw;
-      padding: 2cqw 1.55cqw 1.4cqw;
-      box-shadow: 0 1.1cqw 2.2cqw rgba(0, 0, 0, 0.28), inset 0 0.16cqw 0 rgba(255, 255, 255, 0.25);
+      border: 6px solid #598938;
+      border-radius: 26px;
+      padding: 26px 20px 18px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.25);
     }
 
     .r1-question-card {
       position: relative;
       background: #fbf6e6;
-      border: clamp(1px, 0.24cqw, 3px) solid #d4bf94;
-      border-radius: 1.25cqw;
-      padding: 1.25cqw 1.7cqw;
-      margin-bottom: 1.1cqw;
-      box-shadow: 0 0.3cqw 0.8cqw rgba(68, 42, 18, 0.16);
+      border: 3px solid #d4bf94;
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 10px rgba(68, 42, 18, 0.16);
       text-align: center;
     }
 
     .r1-rivet {
       position: absolute;
-      width: 0.7cqw;
-      height: 0.7cqw;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: #926036;
       box-shadow: inset 0 1px 1px rgba(255,255,255,0.4);
     }
-    .r1-rivet.tl { top: 0.62cqw; left: 0.62cqw; }
-    .r1-rivet.tr { top: 0.62cqw; right: 0.62cqw; }
-    .r1-rivet.bl { bottom: 0.62cqw; left: 0.62cqw; }
-    .r1-rivet.br { bottom: 0.62cqw; right: 0.62cqw; }
+    .r1-rivet.tl { top: 8px; left: 8px; }
+    .r1-rivet.tr { top: 8px; right: 8px; }
+    .r1-rivet.bl { bottom: 8px; left: 8px; }
+    .r1-rivet.br { bottom: 8px; right: 8px; }
 
     .r1-q-meta {
       display: inline-block;
       background: #dcfce7;
       color: #166534;
-      font-size: 0.9cqw;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 0.16cqw 0.8cqw;
+      padding: 2px 10px;
       border-radius: 999px;
-      margin-bottom: 0.48cqw;
+      margin-bottom: 6px;
       border: 1px solid #86efac;
     }
 
     .r1-q-text {
-      font-size: 1.35cqw;
+      font-size: clamp(14px, 1.35vw, 18px);
       font-weight: 800;
       color: #1f2937;
       line-height: 1.4;
@@ -1075,8 +1085,8 @@
     .r1-q-text code {
       background: #e2e8f0;
       color: #0f172a;
-      padding: 0.08cqw 0.45cqw;
-      border-radius: 0.45cqw;
+      padding: 1px 6px;
+      border-radius: 6px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.92em;
     }
@@ -1084,19 +1094,25 @@
     .r1-options-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.85cqw;
+      gap: 11px;
+    }
+
+    @media (max-width: 560px) {
+      .r1-options-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .r1-opt-btn {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 0.62cqw;
-      padding: 0.85cqw 1.15cqw;
-      border-radius: 1.1cqw;
+      gap: 8px;
+      padding: 11px 15px;
+      border-radius: 14px;
       color: #ffffff;
       font-weight: 800;
-      font-size: 1.25cqw;
+      font-size: clamp(13.5px, 1.25vw, 16.5px);
       text-align: left;
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
@@ -1118,27 +1134,27 @@
 
     .r1-opt-0 {
       background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
-      border: clamp(1px, 0.16cqw, 2px) solid #1d4ed8;
-      box-shadow: 0 0.38cqw 0 #1e40af;
+      border: 2px solid #1d4ed8;
+      box-shadow: 0 5px 0 #1e40af;
     }
     .r1-opt-1 {
       background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
-      border: clamp(1px, 0.16cqw, 2px) solid #d97706;
-      box-shadow: 0 0.38cqw 0 #b45309;
+      border: 2px solid #d97706;
+      box-shadow: 0 5px 0 #b45309;
     }
     .r1-opt-2 {
       background: linear-gradient(180deg, #c084fc 0%, #9333ea 100%);
-      border: clamp(1px, 0.16cqw, 2px) solid #7e22ce;
-      box-shadow: 0 0.38cqw 0 #6b21a8;
+      border: 2px solid #7e22ce;
+      box-shadow: 0 5px 0 #6b21a8;
     }
     .r1-opt-3 {
       background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
-      border: clamp(1px, 0.16cqw, 2px) solid #15803d;
-      box-shadow: 0 0.38cqw 0 #166534;
+      border: 2px solid #15803d;
+      box-shadow: 0 5px 0 #166534;
     }
 
     .r1-opt-btn.is-correct {
-      box-shadow: 0 0 0 0.3cqw #bbf7d0, 0 0.38cqw 0 #15803d !important;
+      box-shadow: 0 0 0 4px #bbf7d0, 0 5px 0 #15803d !important;
       background: linear-gradient(180deg, #4ade80 0%, #15803d 100%) !important;
       border-color: #14532d !important;
     }
@@ -1156,28 +1172,28 @@
     }
 
     .r1-feedback {
-      margin-top: 0.95cqw;
-      padding: 0.78cqw 1.1cqw;
-      border-radius: 0.95cqw;
-      font-size: 1.02cqw;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8cqw;
+      gap: 10px;
       line-height: 1.35;
     }
 
     .r1-feedback.ok {
       background: #ecfdf5;
       color: #065f46;
-      border: clamp(1px, 0.16cqw, 2px) solid #34d399;
+      border: 2px solid #34d399;
     }
 
     .r1-feedback.err {
       background: #fef2f2;
       color: #991b1b;
-      border: clamp(1px, 0.16cqw, 2px) solid #f87171;
+      border: 2px solid #f87171;
     }
 
     .r1-next-btn {
@@ -1185,12 +1201,12 @@
       background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
       color: #fff;
       border: none;
-      border-radius: 0.8cqw;
-      padding: 0.55cqw 1.1cqw;
+      border-radius: 10px;
+      padding: 7px 14px;
       font-weight: 800;
-      font-size: 1.02cqw;
+      font-size: 13px;
       cursor: pointer;
-      box-shadow: 0 0.24cqw 0 #14532d;
+      box-shadow: 0 3px 0 #14532d;
       white-space: nowrap;
     }
 
@@ -1202,13 +1218,13 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: 0.48cqw;
+      bottom: 6px;
       text-align: center;
       z-index: 20;
-      font-size: 1.08cqw;
+      font-size: clamp(11.5px, 1.15vw, 14px);
       font-weight: 800;
       color: #ffffff;
-      text-shadow: 0 0.16cqw 0.4cqw rgba(0, 0, 0, 0.55);
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
       pointer-events: none;
     }
 
@@ -1222,29 +1238,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.25cqw;
+      padding: 16px;
     }
 
     .r1-summary-card {
       background: #fffdf5;
-      border: clamp(2px, 0.4cqw, 5px) solid #598938;
-      border-radius: 2cqw;
-      max-width: 36cqw;
+      border: 5px solid #598938;
+      border-radius: 26px;
+      max-width: 460px;
       width: 100%;
-      max-height: 92%;
-      overflow-y: auto;
-      padding: 1.8cqw;
+      padding: 24px;
       text-align: center;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
     }
-
-    .r1-summary-card .text-5xl { font-size: 3.6cqw; line-height: 1.1; margin-bottom: 0.6cqw; }
-    .r1-summary-card h3 { font-size: 1.9cqw; margin-bottom: 0.4cqw; }
-    .r1-summary-card p { font-size: 1.1cqw; margin-bottom: 1.2cqw; }
-    .r1-summary-card .grid { gap: 0.6cqw; padding: 0.9cqw; border-radius: 1.2cqw; margin-bottom: 1.2cqw; }
-    .r1-summary-card .grid .text-xs { font-size: 0.9cqw; }
-    .r1-summary-card .grid .text-xl { font-size: 1.6cqw; }
-    .r1-summary-card button { padding: 0.75cqw 1.5cqw; font-size: 1.05cqw; border-radius: 0.9cqw; }
 
 
     /* ===== VÒNG 2: THU HOẠCH QUẢ ===== */
@@ -1252,10 +1258,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 2730 / 1536;
-      border-radius: clamp(8px, 1.7cqw, 22px);
+      border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 22px 50px rgba(20, 48, 18, 0.28);
-      border: clamp(2px, 0.32cqw, 4px) solid #4e7c2d;
+      border: 4px solid #4e7c2d;
       container-type: inline-size;
       background: #cfead9;
       user-select: none;
@@ -1266,7 +1272,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: cover;
       pointer-events: none;
       display: block;
     }
@@ -1923,10 +1929,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: clamp(3px, 1.7cqw, 22px);
+      border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 22px 50px rgba(20, 48, 18, 0.28);
-      border: clamp(3px, 0.32cqw, 4px) solid #4e7c2d;
+      border: 4px solid #4e7c2d;
       container-type: inline-size;
       background: #8ec5e8;
       font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
@@ -1949,7 +1955,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: cover;
       pointer-events: none;
       z-index: 1;
     }
@@ -1988,7 +1994,7 @@
       display: flex;
       align-items: center;
       gap: 0.7em;
-      font-size: clamp(3.8px, 1.25cqw, 18px);
+      font-size: clamp(10px, 1.25cqw, 18px);
       font-weight: 700;
       white-space: nowrap;
     }
@@ -2014,13 +2020,13 @@
       background: linear-gradient(180deg, #fffdf6 0%, #f0dec0 100%);
       border: 2px solid var(--wood-border);
       border-radius: 50%;
-      width: clamp(9.1px, 2.3cqw, 36px);
-      height: clamp(9.1px, 2.3cqw, 36px);
+      width: clamp(24px, 2.3cqw, 36px);
+      height: clamp(24px, 2.3cqw, 36px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: clamp(4.2px, 1.15cqw, 17px);
+      font-size: clamp(11px, 1.15cqw, 17px);
       color: var(--text-brown);
       box-shadow: 0 3px 6px rgba(62, 39, 18, 0.2);
       transition: transform 0.12s ease, background 0.15s ease;
@@ -2051,7 +2057,7 @@
     }
 
     #round-3-view .sign-heading {
-      font-size: clamp(3.4px, 1.15cqw, 17px);
+      font-size: clamp(9px, 1.15cqw, 17px);
       font-weight: 800;
       margin-bottom: 0.35em;
       color: #4d2e11;
@@ -2059,7 +2065,7 @@
 
     #round-3-view .sign-code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(3.4px, 1.15cqw, 17px);
+      font-size: clamp(9px, 1.15cqw, 17px);
       font-weight: 700;
       line-height: 1.48;
       color: #2f1b0a;
@@ -2086,7 +2092,7 @@
       justify-content: center;
       padding: 0.6% 1.0%;
       text-align: center;
-      font-size: clamp(3.4px, 1.05cqw, 16px);
+      font-size: clamp(9px, 1.05cqw, 16px);
       font-weight: 600;
       line-height: 1.35;
       color: #1e293b;
@@ -2141,7 +2147,7 @@
     }
 
     #round-3-view .target-label-title {
-      font-size: clamp(3px, 0.95cqw, 14px);
+      font-size: clamp(8px, 0.95cqw, 14px);
       font-weight: 700;
       color: #6b4423;
       margin-bottom: 0.15em;
@@ -2149,7 +2155,7 @@
 
     #round-3-view .target-label-value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(4.2px, 1.45cqw, 22px);
+      font-size: clamp(11px, 1.45cqw, 22px);
       font-weight: 800;
       color: #2f1b0a;
     }
@@ -2165,7 +2171,7 @@
       border-radius: 4px;
       padding: 0.25% 0.65%;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(3px, 0.85cqw, 12px);
+      font-size: clamp(8px, 0.85cqw, 12px);
       font-weight: 700;
       color: #1e293b;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
@@ -2186,7 +2192,7 @@
       left: 50%;
       bottom: 2.2%;
       transform: translateX(-50%);
-      width: 56%;
+      width: min(56%, 760px);
       background: linear-gradient(180deg, #fffaf0 0%, #f5e5c6 100%);
       border: 3px solid var(--wood-border);
       border-radius: 18px;
@@ -2202,7 +2208,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(3.8px, 1.15cqw, 17px);
+      font-size: clamp(10px, 1.15cqw, 17px);
       font-weight: 700;
       color: #4d2e11;
     }
@@ -2218,7 +2224,7 @@
       border-radius: 8px;
       padding: 0.2em 0.65em;
       font-family: inherit;
-      font-size: clamp(3.4px, 0.9cqw, 13px);
+      font-size: clamp(9px, 0.9cqw, 13px);
       font-weight: 700;
       color: #5c3a1b;
       cursor: pointer;
@@ -2242,7 +2248,7 @@
 
     #round-3-view .token-chip {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(4.2px, 1.25cqw, 19px);
+      font-size: clamp(11px, 1.25cqw, 19px);
       font-weight: 700;
       padding: 0.32em 0.72em;
       border-radius: 10px;
@@ -2278,7 +2284,7 @@
 
     #round-3-view .drop-zone {
       flex: 1;
-      min-height: clamp(13.7px, 4.2cqw, 56px);
+      min-height: clamp(36px, 4.2cqw, 56px);
       background: #ead7b7;
       border: 2px solid #c39a6b;
       border-radius: 12px;
@@ -2291,7 +2297,7 @@
     }
 
     #round-3-view .drop-placeholder {
-      font-size: clamp(3.8px, 1.0cqw, 14px);
+      font-size: clamp(10px, 1.0cqw, 14px);
       color: #8c6b47;
       font-style: italic;
       padding-left: 0.2em;
@@ -2299,7 +2305,7 @@
 
     #round-3-view .placed-token {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(4.2px, 1.25cqw, 18px);
+      font-size: clamp(11px, 1.25cqw, 18px);
       font-weight: 700;
       padding: 0.25em 0.62em;
       border-radius: 9px;
@@ -2328,7 +2334,7 @@
       border-radius: 12px;
       padding: 0.52em 1.25em;
       font-family: inherit;
-      font-size: clamp(4.2px, 1.3cqw, 20px);
+      font-size: clamp(11px, 1.3cqw, 20px);
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 0.03em;
@@ -2383,9 +2389,7 @@
     }
 
     #round-3-view .modal-card {
-      width: min(92%, 44cqw);
-      max-height: 92%;
-      overflow-y: auto;
+      width: min(92%, 540px);
       background: linear-gradient(180deg, #fffdf7 0%, #f7ebd2 100%);
       border: 3.5px solid var(--wood-border);
       border-radius: 22px;
@@ -2397,14 +2401,14 @@
 
     #round-3-view .modal-card h2 {
       margin: 0 0 0.45em;
-      font-size: clamp(6.8px, 2cqw, 28px);
+      font-size: clamp(18px, 2cqw, 28px);
       font-weight: 800;
       color: var(--text-green);
     }
 
     #round-3-view .modal-card p {
       margin: 0.4em 0;
-      font-size: clamp(4.6px, 1.15cqw, 16px);
+      font-size: clamp(12px, 1.15cqw, 16px);
       line-height: 1.5;
     }
 
@@ -2423,13 +2427,13 @@
     }
 
     #round-3-view .stat-val {
-      font-size: clamp(6.1px, 1.8cqw, 24px);
+      font-size: clamp(16px, 1.8cqw, 24px);
       font-weight: 800;
       color: #b45309;
     }
 
     #round-3-view .stat-lbl {
-      font-size: clamp(3.8px, 0.9cqw, 13px);
+      font-size: clamp(10px, 0.9cqw, 13px);
       color: #6b4423;
       font-weight: 600;
     }
@@ -2440,7 +2444,7 @@
       border-radius: 12px;
       padding: 0.8em 1em;
       text-align: left;
-      font-size: clamp(4.2px, 1.05cqw, 15px);
+      font-size: clamp(11px, 1.05cqw, 15px);
       line-height: 1.55;
       margin-bottom: 1.1em;
     }
@@ -2459,7 +2463,7 @@
       border-radius: 12px;
       padding: 0.6em 1.5em;
       font-family: inherit;
-      font-size: clamp(4.6px, 1.2cqw, 17px);
+      font-size: clamp(12px, 1.2cqw, 17px);
       font-weight: 800;
       color: #fff;
       cursor: pointer;
@@ -2486,10 +2490,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: clamp(3px, 1.7cqw, 22px);
+      border-radius: 22px;
       overflow: hidden;
       box-shadow: 0 22px 50px rgba(20, 48, 18, 0.28);
-      border: clamp(3px, 0.32cqw, 4px) solid #4e7c2d;
+      border: 4px solid #4e7c2d;
       container-type: inline-size;
       background: #b7e2f7;
       font-family: 'Be Vietnam Pro', 'Segoe UI', Roboto, Arial, sans-serif;
@@ -2515,7 +2519,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: cover;
       pointer-events: none;
       z-index: 1;
     }
@@ -2555,7 +2559,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: clamp(3.4px, 1.12cqw, 17px);
+      font-size: clamp(9px, 1.12cqw, 17px);
       font-weight: 700;
       color: #1e293b;
       white-space: nowrap;
@@ -2593,13 +2597,13 @@
       background: rgba(255, 255, 255, 0.95);
       border: 2px solid #cbd5e1;
       border-radius: 50%;
-      width: clamp(9.1px, 2.3cqw, 36px);
-      height: clamp(9.1px, 2.3cqw, 36px);
+      width: clamp(24px, 2.3cqw, 36px);
+      height: clamp(24px, 2.3cqw, 36px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: clamp(4.2px, 1.1cqw, 16px);
+      font-size: clamp(11px, 1.1cqw, 16px);
       color: #334155;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14);
       transition: transform 0.12s ease;
@@ -2622,7 +2626,7 @@
       justify-content: center;
       text-align: center;
       padding: 0.3% 0.4%;
-      font-size: clamp(3px, 0.84cqw, 13px);
+      font-size: clamp(7.5px, 0.84cqw, 13px);
       font-weight: 700;
       line-height: 1.28;
       color: #1e293b;
@@ -2672,14 +2676,14 @@
 
 
     #round-4-view .mission-title {
-      font-size: clamp(3.8px, 1.15cqw, 18px);
+      font-size: clamp(10px, 1.15cqw, 18px);
       font-weight: 800;
       color: #0f172a;
     }
 
 
     #round-4-view .mission-pill {
-      font-size: clamp(3.2px, 0.9cqw, 14px);
+      font-size: clamp(8.5px, 0.9cqw, 14px);
       font-weight: 700;
       padding: 0.18em 0.7em;
       border-radius: 999px;
@@ -2689,7 +2693,7 @@
 
 
     #round-4-view .rule-banner {
-      font-size: clamp(3.4px, 0.96cqw, 14.5px);
+      font-size: clamp(9px, 0.96cqw, 14.5px);
       color: #334155;
       background: rgba(255, 255, 255, 0.88);
       border: 1.5px solid #bfdbfe;
@@ -2730,7 +2734,7 @@
 
 
     #round-4-view .crate-badge {
-      font-size: clamp(3.8px, 1.08cqw, 16px);
+      font-size: clamp(10px, 1.08cqw, 16px);
       font-weight: 800;
       color: #1e293b;
     }
@@ -2738,7 +2742,7 @@
 
     #round-4-view .crate-label-big {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(4.9px, 1.48cqw, 22px);
+      font-size: clamp(13px, 1.48cqw, 22px);
       font-weight: 800;
       background: #fef3c7;
       border: 2px solid #f59e0b;
@@ -2761,7 +2765,7 @@
       border-radius: 9px;
       padding: 0.42em 0.6em;
       font-family: inherit;
-      font-size: clamp(3.8px, 1.05cqw, 16px);
+      font-size: clamp(10px, 1.05cqw, 16px);
       font-weight: 700;
       color: #334155;
       cursor: pointer;
@@ -2786,7 +2790,7 @@
     #round-4-view .fix-input {
       width: 100%;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(4px, 1.12cqw, 17px);
+      font-size: clamp(10.5px, 1.12cqw, 17px);
       font-weight: 600;
       padding: 0.42em 0.7em;
       border: 2px solid #fca5a5;
@@ -2801,7 +2805,7 @@
 
     /* Task 2 Steps */
     #round-4-view .step-prompt {
-      font-size: clamp(3.6px, 1.0cqw, 15.5px);
+      font-size: clamp(9.5px, 1.0cqw, 15.5px);
       line-height: 1.42;
       color: #1e293b;
       font-weight: 500;
@@ -2810,7 +2814,7 @@
 
     #round-4-view .step-code-block {
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(3.6px, 1.02cqw, 15.5px);
+      font-size: clamp(9.5px, 1.02cqw, 15.5px);
       font-weight: 700;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
@@ -2824,13 +2828,13 @@
     #round-4-view .code-editor {
       width: 100%;
       flex: 1;
-      min-height: clamp(16.7px, 5.6cqw, 84px);
+      min-height: clamp(44px, 5.6cqw, 84px);
       background: #ffffff;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
       padding: 0.48em 0.7em;
       font-family: 'JetBrains Mono', monospace;
-      font-size: clamp(3.8px, 1.06cqw, 16px);
+      font-size: clamp(10px, 1.06cqw, 16px);
       font-weight: 600;
       line-height: 1.45;
       color: #0f172a;
@@ -2853,7 +2857,7 @@
 
     #round-4-view .inline-feedback {
       flex: 1;
-      font-size: clamp(3.2px, 0.92cqw, 14px);
+      font-size: clamp(8.5px, 0.92cqw, 14px);
       font-weight: 700;
       min-height: 1.2em;
     }
@@ -2870,7 +2874,7 @@
       border-radius: 10px;
       padding: 0.45em 1.15em;
       font-family: inherit;
-      font-size: clamp(3.6px, 1.0cqw, 15.5px);
+      font-size: clamp(9.5px, 1.0cqw, 15.5px);
       font-weight: 800;
       color: #ffffff;
       cursor: pointer;
@@ -2910,9 +2914,7 @@
 
 
     #round-4-view .modal-card {
-      width: min(94%, 50cqw);
-      max-height: 92%;
-      overflow-y: auto;
+      width: min(94%, 640px);
       background: linear-gradient(180deg, #fffdf7 0%, #f7ebd2 100%);
       border: 3.5px solid var(--wood-border);
       border-radius: 22px;
@@ -2925,7 +2927,7 @@
 
     #round-4-view .modal-card h2 {
       margin: 0 0 0.35em;
-      font-size: clamp(6.5px, 1.9cqw, 27px);
+      font-size: clamp(17px, 1.9cqw, 27px);
       font-weight: 800;
       color: var(--text-green);
     }
@@ -2933,7 +2935,7 @@
 
     #round-4-view .modal-card p {
       margin: 0.3em 0;
-      font-size: clamp(4.2px, 1.1cqw, 15px);
+      font-size: clamp(11px, 1.1cqw, 15px);
       line-height: 1.45;
     }
 
@@ -2966,21 +2968,21 @@
 
 
     #round-4-view .round-name {
-      font-size: clamp(3.8px, 1.0cqw, 14px);
+      font-size: clamp(10px, 1.0cqw, 14px);
       font-weight: 800;
       color: #1e293b;
     }
 
 
     #round-4-view .round-sub {
-      font-size: clamp(3.2px, 0.85cqw, 12px);
+      font-size: clamp(8.5px, 0.85cqw, 12px);
       color: #64748b;
       font-weight: 600;
     }
 
 
     #round-4-view .round-pts {
-      font-size: clamp(4.2px, 1.15cqw, 16px);
+      font-size: clamp(11px, 1.15cqw, 16px);
       font-weight: 800;
       color: #b45309;
       white-space: nowrap;
@@ -3009,14 +3011,14 @@
 
 
     #round-4-view .badge-title {
-      font-size: clamp(4.2px, 1.15cqw, 16px);
+      font-size: clamp(11px, 1.15cqw, 16px);
       font-weight: 800;
       color: #78350f;
     }
 
 
     #round-4-view .total-score-pill {
-      font-size: clamp(4.9px, 1.4cqw, 20px);
+      font-size: clamp(13px, 1.4cqw, 20px);
       font-weight: 800;
       color: #15803d;
       background: #fff;
@@ -3033,188 +3035,11 @@
       border-radius: 12px;
       padding: 0.7em 1em;
       text-align: left;
-      font-size: clamp(4px, 0.98cqw, 14px);
+      font-size: clamp(10.5px, 0.98cqw, 14px);
       line-height: 1.5;
       margin-bottom: 1em;
     }
 
-
-    /* === TỔNG KẾT GOOGLE SHEET & BẢNG VINH DANH TOP 3 === */
-    #round-4-view .sheet-status-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6em;
-      flex-wrap: wrap;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 0.7em;
-      padding: 0.48em 0.8em;
-      margin: 0.55em 0 0.75em;
-      font-size: clamp(4px, 0.95cqw, 13px);
-      font-weight: 600;
-      color: #334155;
-      text-align: left;
-    }
-    #round-4-view .sheet-status-bar.is-ok {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-      color: #065f46;
-    }
-    #round-4-view .sheet-status-bar.is-warn {
-      background: #fffbeb;
-      border-color: #fcd34d;
-      color: #92400e;
-    }
-    #round-4-view .sheet-cfg-link {
-      background: #ffffff;
-      border: 1.5px solid #94a3b8;
-      color: #334155;
-      border-radius: 999px;
-      padding: 0.25em 0.75em;
-      font-size: 0.92em;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-    #round-4-view .sheet-cfg-link:hover {
-      background: #f1f5f9;
-    }
-    #round-4-view .modal-btn.podium-btn {
-      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-      box-shadow: 0 4px 0 #92400e, 0 8px 16px rgba(217, 119, 6, 0.3);
-      color: #fff;
-    }
-    #round-4-view .podium-card {
-      max-width: 56cqw;
-      width: 94%;
-    }
-    #round-4-view .podium-stage {
-      display: grid;
-      grid-template-columns: 1fr 1.12fr 1fr;
-      align-items: end;
-      gap: clamp(3px, 1.2cqw, 16px);
-      margin: 0.9em 0 0.8em;
-      padding-top: 0.4em;
-    }
-    #round-4-view .podium-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      border-radius: 1em;
-      padding: 0.85em 0.65em 0.9em;
-      position: relative;
-      transition: transform 0.2s ease;
-    }
-    #round-4-view .podium-col.rank-1 {
-      background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
-      border: 2.5px solid #eab308;
-      box-shadow: 0 10px 24px rgba(234, 179, 8, 0.28);
-      min-height: 15cqw;
-      justify-content: center;
-      order: 2;
-    }
-    #round-4-view .podium-col.rank-2 {
-      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-      border: 2px solid #94a3b8;
-      box-shadow: 0 6px 16px rgba(100, 116, 139, 0.2);
-      min-height: 12.5cqw;
-      justify-content: center;
-      order: 1;
-    }
-    #round-4-view .podium-col.rank-3 {
-      background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%);
-      border: 2px solid #ea580c;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.18);
-      min-height: 11cqw;
-      justify-content: center;
-      order: 3;
-    }
-    #round-4-view .podium-medal {
-      font-size: clamp(9px, 2.8cqw, 38px);
-      line-height: 1.1;
-      margin-bottom: 0.2em;
-    }
-    #round-4-view .podium-rank-label {
-      font-size: clamp(4px, 0.95cqw, 13px);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #475569;
-      margin-bottom: 0.25em;
-    }
-    #round-4-view .podium-col.rank-1 .podium-rank-label {
-      color: #854d0e;
-    }
-    #round-4-view .podium-col.rank-3 .podium-rank-label {
-      color: #9a3412;
-    }
-    #round-4-view .podium-name {
-      font-size: clamp(4px, 1.25cqw, 17px);
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.25;
-      word-break: break-word;
-    }
-    #round-4-view .podium-class {
-      font-size: clamp(4px, 0.92cqw, 13px);
-      font-weight: 600;
-      color: #475569;
-      margin: 0.15em 0 0.4em;
-    }
-    #round-4-view .podium-metrics {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2em;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.72);
-      border-radius: 0.6em;
-      padding: 0.35em 0.45em;
-      font-size: clamp(4px, 0.95cqw, 13px);
-      font-weight: 800;
-      color: #1e293b;
-    }
-    #round-4-view .podium-my-rank {
-      background: #ecfdf5;
-      border: 1.5px solid #6ee7b7;
-      color: #065f46;
-      border-radius: 0.75em;
-      padding: 0.55em 0.9em;
-      font-size: clamp(4px, 1.02cqw, 14px);
-      font-weight: 700;
-      margin-bottom: 0.75em;
-    }
-    #round-4-view .cfg-input {
-      width: 100%;
-      border: 2px solid #cbd5e1;
-      border-radius: 0.65em;
-      padding: 0.55em 0.8em;
-      font-size: 13px;
-      font-family: 'JetBrains Mono', monospace;
-      color: #0f172a;
-      margin: 0.5em 0;
-      outline: none;
-    }
-    #round-4-view .cfg-input:focus {
-      border-color: #10b981;
-    }
-    #round-4-view .cfg-code {
-      background: #1e293b;
-      color: #e2e8f0;
-      border-radius: 0.7em;
-      padding: 0.75em;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      line-height: 1.45;
-      text-align: left;
-      max-height: 180px;
-      overflow: auto;
-      white-space: pre;
-      margin-top: 0.5em;
-      user-select: text;
-    }
 
     #round-4-view .recap-box code {
       font-family: 'JetBrains Mono', monospace;
@@ -3240,7 +3065,7 @@
       border-radius: 12px;
       padding: 0.58em 1.5em;
       font-family: inherit;
-      font-size: clamp(4.4px, 1.12cqw, 16px);
+      font-size: clamp(11.5px, 1.12cqw, 16px);
       font-weight: 800;
       color: #fff;
       cursor: pointer;
@@ -3310,232 +3135,6 @@
       pointer-events: none;
       filter: grayscale(0.25);
       opacity: 0.82;
-    }
-
-    /* === GIAO DIỆN VINH DANH GIÁO VIÊN (Phuong-GV / Lớp 10) === */
-    #screen-teacher-podium {
-      min-height: 100vh;
-      background: radial-gradient(circle at top center, #fef9c3 0%, #ecfccb 42%, #d1fae5 100%);
-      color: #1e293b;
-      padding: 20px 16px 36px;
-    }
-    .tp-container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .tp-header {
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid #86efac;
-      border-radius: 22px;
-      padding: 16px 22px;
-      box-shadow: 0 10px 28px rgba(22, 101, 52, 0.1);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .tp-title {
-      margin: 0;
-      font-size: clamp(20px, 2.3vw, 28px);
-      font-weight: 800;
-      color: #166534;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .tp-teacher-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #fef3c7;
-      border: 1.5px solid #f59e0b;
-      color: #92400e;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .tp-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .tp-select {
-      padding: 8px 12px;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      background: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      color: #334155;
-      outline: none;
-      cursor: pointer;
-    }
-    .tp-btn {
-      padding: 8px 14px;
-      border-radius: 12px;
-      border: none;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .tp-btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
-    .tp-btn-refresh { background: #0284c7; color: #fff; box-shadow: 0 3px 0 #0369a1; }
-    .tp-btn-cfg { background: #f59e0b; color: #fff; box-shadow: 0 3px 0 #b45309; }
-    .tp-btn-back { background: #e2e8f0; color: #334155; box-shadow: 0 3px 0 #94a3b8; }
-    .tp-btn-danger { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
-    .tp-status {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1.5px solid #bbf7d0;
-      border-radius: 14px;
-      padding: 10px 16px;
-      margin-bottom: 22px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #166534;
-    }
-    .tp-podium-stage {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr 1fr;
-      align-items: end;
-      gap: 16px;
-      margin-bottom: 26px;
-    }
-    @media (max-width: 720px) {
-      .tp-podium-stage {
-        grid-template-columns: 1fr;
-        align-items: stretch;
-      }
-    }
-    .tp-podium-col {
-      background: #fff;
-      border-radius: 22px;
-      padding: 18px 14px 20px;
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
-      border: 3px solid #cbd5e1;
-      position: relative;
-    }
-    .tp-podium-col.rank-1 {
-      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
-      border-color: #f59e0b;
-      min-height: 255px;
-      box-shadow: 0 18px 38px rgba(245, 158, 11, 0.28);
-    }
-    .tp-podium-col.rank-2 {
-      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
-      border-color: #94a3b8;
-      min-height: 215px;
-    }
-    .tp-podium-col.rank-3 {
-      background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%);
-      border-color: #ea580c;
-      min-height: 195px;
-    }
-    .tp-medal { font-size: 42px; line-height: 1.1; }
-    .tp-rank-lbl {
-      font-size: 13px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #475569;
-      margin: 4px 0 8px;
-    }
-    .tp-podium-col.rank-1 .tp-rank-lbl { color: #b45309; }
-    .tp-name {
-      font-size: 19px;
-      font-weight: 800;
-      color: #0f172a;
-      word-break: break-word;
-    }
-    .tp-class {
-      font-size: 13px;
-      font-weight: 700;
-      color: #64748b;
-      margin: 4px 0 12px;
-    }
-    .tp-metrics {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-    }
-    .tp-metric-chip {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid #e2e8f0;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #166534;
-    }
-    .tp-table-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid #bbf7d0;
-      border-radius: 20px;
-      padding: 18px 20px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
-    }
-    .tp-table-wrap {
-      overflow-x: auto;
-      margin-top: 12px;
-    }
-    .tp-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-      text-align: left;
-    }
-    .tp-table th {
-      background: #ecfdf5;
-      color: #166534;
-      font-weight: 800;
-      padding: 10px 12px;
-      border-bottom: 2px solid #86efac;
-      white-space: nowrap;
-    }
-    .tp-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid #e2e8f0;
-      font-weight: 600;
-      color: #334155;
-    }
-    .tp-table tr:hover td {
-      background: #f8fafc;
-    }
-    .tp-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .tp-modal-backdrop.is-open { display: flex; }
-    .tp-modal-box {
-      background: #fff;
-      border: 3px solid #22c55e;
-      border-radius: 22px;
-      max-width: 560px;
-      width: 100%;
-      padding: 22px 24px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
     }
   </style>
 </head>
@@ -3710,10 +3309,10 @@
   </section>
 
   <!-- MÀN HÌNH 2: GIAO DIỆN 4 VÒNG CHƠI (Khung chờ nội dung hướng dẫn tiếp theo) -->
-  <section id="screen-game" class="hidden min-h-screen bg-gradient-to-b from-emerald-50 via-lime-50 to-amber-50 text-slate-800 p-2 sm:p-4 md:p-8">
+  <section id="screen-game" class="hidden min-h-screen bg-gradient-to-b from-emerald-50 via-lime-50 to-amber-50 text-slate-800 p-4 md:p-8">
     <div class="max-w-7xl mx-auto">
       <!-- Thanh thông tin người chơi -->
-      <header class="bg-white/90 backdrop-blur border-2 border-emerald-200 rounded-2xl px-3 py-2.5 sm:px-5 sm:py-4 shadow-sm flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-6">
+      <header class="bg-white/90 backdrop-blur border-2 border-emerald-200 rounded-2xl px-5 py-4 shadow-sm flex flex-wrap items-center justify-between gap-4 mb-6">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
             Py
@@ -3743,7 +3342,7 @@
       </header>
 
       <!-- Thanh chọn 4 vòng chơi -->
-      <nav aria-label="4 vòng chơi" class="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mb-3 sm:mb-6">
+      <nav aria-label="4 vòng chơi" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         <button type="button" data-round="1" class="round-tab px-4 py-3 rounded-2xl border-2 text-left transition cursor-pointer bg-emerald-600 text-white border-emerald-700 shadow-sm">
           <div class="text-xs uppercase tracking-wider opacity-85 font-semibold">Vòng 1</div>
           <div class="font-bold text-base mt-0.5 flex items-center justify-between gap-2"><span>Ươm mầm xanh</span><span id="tab-status-1" class="text-xs font-bold opacity-90"></span></div>
@@ -4266,21 +3865,13 @@
 
         <div class="badge-banner">
           <div class="badge-left">
-            <span style="font-size: clamp(8px, 2.4cqw, 34px);">🏅</span>
+            <span style="font-size: clamp(20px, 2.4vw, 34px);">🏅</span>
             <div>
               <div class="round-sub">Huy hiệu đạt được</div>
               <div class="badge-title" id="r4-winBadge">Bậc Thầy Dữ Liệu Xanh</div>
             </div>
           </div>
-          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.25em;">
-            <div class="total-score-pill" id="r4-winTotalScore">Vòng 4: 100 ⭐</div>
-            <div style="font-size:clamp(4px,0.95cqw,13px); font-weight:700; color:#475569;" id="r4-winTotalTime">⏱️ Tổng thời gian: 00:00</div>
-          </div>
-        </div>
-
-        <div class="sheet-status-bar" id="r4-sheetStatus">
-          <span id="r4-sheetStatusText">⏳ Đang chuẩn bị lưu kết quả...</span>
-          <button type="button" class="sheet-cfg-link" id="r4-btnOpenSheetConfig">⚙ Kết nối Google Sheet</button>
+          <div class="total-score-pill" id="r4-winTotalScore">Vòng 4: 100 ⭐</div>
         </div>
 
         <div class="recap-box">
@@ -4288,47 +3879,9 @@
           <code>tên_biến = giá_trị</code> (không viết ngược, không dấu cách, không trùng từ khóa); cập nhật biến bằng <code>x = x + ...</code> hoặc <code>x += ...</code>; phân biệt phép chia <code>/</code> và chia lấy nguyên <code>//</code>.
         </div>
         <div class="modal-btn-row">
-          <button class="modal-btn podium-btn" id="r4-btnOpenPodium">🏆 VINH DANH TOP 3</button>
           <button class="modal-btn" id="r4-btnRestartAll">🔄 CHƠI LẠI TỪ ĐẦU</button>
           <button class="modal-btn exit-btn" id="r4-btnExitGame">🚪 THOÁT</button>
         </div>
-      </div>
-    </div>
-
-    <!-- Top 3 Podium Modal -->
-    <div class="modal-backdrop" id="r4-podiumModal">
-      <div class="modal-card podium-card">
-        <h2>🏆 Bảng Vinh Danh Top 3 Nông Trại Dữ Liệu Xanh</h2>
-        <p style="margin-bottom:0.3em;">Xếp hạng theo <strong>Tổng điểm cao nhất</strong> — nếu bằng điểm nhau sẽ xét <strong>Thời gian hoàn thành nhanh hơn</strong>.</p>
-
-        <div class="podium-stage" id="r4-podiumStage"></div>
-
-        <div class="podium-my-rank" id="r4-podiumMyRank">Đang tải bảng xếp hạng...</div>
-
-        <div class="modal-btn-row">
-          <button class="modal-btn" id="r4-btnRefreshPodium" style="background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%); box-shadow:0 4px 0 #075985;">🔄 Cập nhật BXH</button>
-          <button class="modal-btn exit-btn" id="r4-btnBackToSummary">← Xem điểm 4 vòng</button>
-          <button class="modal-btn" id="r4-btnPodiumRestart">🔄 CHƠI LẠI TỪ ĐẦU</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Teacher Google Sheet Config Modal -->
-    <div class="modal-backdrop" id="r4-sheetConfigModal">
-      <div class="modal-card" style="max-width:620px; width:94%;">
-        <h2>⚙️ Kết Nối Google Sheet Lưu Điểm</h2>
-        <p>Dán đường dẫn <strong>Web App URL</strong> từ Google Apps Script để tự động lưu kết quả học sinh và đồng bộ Bảng Vinh Danh Top 3.</p>
-        <input type="url" class="cfg-input" id="r4-gsUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-        <div class="modal-btn-row" style="margin-top:0.35em; margin-bottom:0.75em;">
-          <button class="modal-btn" id="r4-btnSaveGsUrl">💾 Lưu cấu hình</button>
-          <button class="modal-btn exit-btn" id="r4-btnCloseSheetCfg">Đóng</button>
-        </div>
-        <details style="text-align:left; font-size:12px; color:#334155;">
-          <summary style="cursor:pointer; font-weight:700; color:#0f766e;">📋 Hướng dẫn &amp; Mã Google Apps Script (Code.gs) — Nhấn để mở</summary>
-          <p style="margin:0.4em 0;">1. Mở Google Sheet → <strong>Tiện ích mở rộng → Apps Script</strong> → dán đoạn mã sau rồi <strong>Triển khai → Ứng dụng web</strong> (Quyền truy cập: <em>Bất kỳ ai</em>).</p>
-          <button type="button" class="sheet-cfg-link" id="r4-btnCopyGsCode" style="margin-bottom:0.35em;">📋 Sao chép mã Code.gs</button>
-          <pre class="cfg-code" id="r4-gsCodeSample"></pre>
-        </details>
       </div>
     </div>
 
@@ -4357,75 +3910,6 @@
           </p>
         </div>
       </main>
-    </div>
-  </section>
-
-  <!-- MÀN HÌNH VINH DANH GIÁO VIÊN (Phuong-GV / Lớp 10) -->
-  <section id="screen-teacher-podium" class="hidden" aria-label="Giao diện vinh danh giáo viên">
-    <div class="tp-container">
-      <header class="tp-header">
-        <div>
-          <h1 class="tp-title">🏆 BẢNG VINH DANH NÔNG TRẠI DỮ LIỆU XANH</h1>
-          <div class="tp-teacher-badge">
-            <span>👩‍🏫 Giáo viên: <strong id="tp-teacher-name">Phuong-GV</strong></span>
-            <span>•</span>
-            <span>Lớp: <strong id="tp-teacher-class">10</strong></span>
-          </div>
-        </div>
-        <div class="tp-actions">
-          <select id="tp-class-filter" class="tp-select" aria-label="Lọc theo lớp">
-            <option value="ALL">Tất cả các lớp</option>
-          </select>
-          <button type="button" id="tp-btn-refresh" class="tp-btn tp-btn-refresh">🔄 Cập nhật</button>
-          <button type="button" id="tp-btn-sheet-cfg" class="tp-btn tp-btn-cfg">⚙️ Google Sheet</button>
-          <button type="button" id="tp-btn-back" class="tp-btn tp-btn-back">🚪 Quay lại</button>
-        </div>
-      </header>
-
-      <div class="tp-status">
-        <span id="tp-status-text">⏳ Đang tải dữ liệu bảng vinh danh...</span>
-        <span id="tp-total-count">Tổng: 0 lượt</span>
-      </div>
-
-      <!-- Bục Vinh Danh Top 3 (Hạng 2 - Hạng 1 - Hạng 3) -->
-      <div id="tp-podium-stage" class="tp-podium-stage"></div>
-
-      <!-- Bảng xếp hạng chi tiết -->
-      <div class="tp-table-card">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <h2 style="margin:0; font-size:17px; font-weight:800; color:#166534;">📋 Bảng Xếp Hạng Chi Tiết Học Sinh</h2>
-          <button type="button" id="tp-btn-clear-local" class="tp-btn tp-btn-danger">🗑️ Xóa dữ liệu lưu tạm</button>
-        </div>
-        <div class="tp-table-wrap">
-          <table class="tp-table">
-            <thead>
-              <tr>
-                <th>Hạng</th>
-                <th>Họ và tên</th>
-                <th>Lớp</th>
-                <th>Tổng điểm</th>
-                <th>Thời gian</th>
-              </tr>
-            </thead>
-            <tbody id="tp-table-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Cấu hình Google Sheet cho Giáo viên -->
-    <div id="tp-sheet-modal" class="tp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tp-sheet-title">
-      <div class="tp-modal-box">
-        <h3 id="tp-sheet-title" style="margin:0 0 8px; font-size:19px; font-weight:800; color:#166534;">⚙️ Kết Nối Google Sheet Bảng Vinh Danh</h3>
-        <p style="margin:0 0 12px; font-size:13.5px; color:#475569; line-height:1.5;">
-          Dán đường dẫn <strong>Web App URL</strong> từ Google Apps Script để đồng bộ trực tiếp điểm của học sinh lên Bảng Vinh Danh.
-        </p>
-        <input type="url" id="tp-gs-input" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%; padding:10px 12px; border:2px solid #cbd5e1; border-radius:12px; font-size:13px; margin-bottom:14px; outline:none;" />
-        <div style="display:flex; justify-content:flex-end; gap:8px;">
-          <button type="button" id="tp-btn-close-sheet" class="tp-btn tp-btn-back">Đóng</button>
-          <button type="button" id="tp-btn-save-sheet" class="tp-btn tp-btn-refresh">💾 Lưu &amp; Tải dữ liệu</button>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -4582,9 +4066,7 @@
           const hm = document.getElementById('r4-helpModal');
           const wm = document.getElementById('r4-winModal');
           const em = document.getElementById('r4-exitModal');
-          const pm = document.getElementById('r4-podiumModal');
-          const cm = document.getElementById('r4-sheetConfigModal');
-          return (hm && hm.classList.contains('open')) || (wm && wm.classList.contains('open')) || (em && em.classList.contains('open')) || (pm && pm.classList.contains('open')) || (cm && cm.classList.contains('open'));
+          return (hm && hm.classList.contains('open')) || (wm && wm.classList.contains('open')) || (em && em.classList.contains('open'));
         }
         return false;
       }
@@ -4735,18 +4217,6 @@
         return { ...globalRoundStatus };
       };
 
-      window.getTotalElapsedSeconds = function () {
-        let total = 0;
-        for (let i = 1; i <= 4; i++) {
-          const dur = GLOBAL_ROUND_DURATIONS[i] || 0;
-          const left = globalRoundTimeLeft[i] ?? dur;
-          total += Math.max(0, dur - left);
-        }
-        return total;
-      };
-
-      window.fmtGlobalTimer = fmtTimer;
-
       function startGame() {
         const fullName = inputFullname.value.trim();
         const className = inputClass.value.trim();
@@ -4759,16 +4229,6 @@
         if (!className) {
           showToast('Vui lòng nhập tên Lớp (VD: 10XH5)!');
           inputClass.focus();
-          return;
-        }
-
-        if (fullName.toLowerCase() === 'phuong-gv' && className.toLowerCase() === '10') {
-          playChime(523.25, 783.99);
-          screenLogin.classList.add('hidden');
-          screenGame.classList.add('hidden');
-          if (typeof window.openTeacherPodium === 'function') {
-            window.openTeacherPodium(fullName, className);
-          }
           return;
         }
 
@@ -5257,11 +4717,6 @@
       window.goToRound4FromR3 = function () {
         setRound(4);
       };
-      window.resetRound1All = function () {
-        resetRound1();
-        r1Score = 0;
-        updateTotalScore();
-      };
       window.goToRound1FromR4 = function () {
         setRound(1);
       };
@@ -5724,11 +5179,6 @@
 
       r2BtnViewSummary.addEventListener('click', openR2Summary);
       r2BtnCloseSummary.addEventListener('click', () => r2SummaryOverlay.classList.remove('is-open'));
-      window.resetRound2All = function () {
-        resetRound2();
-        r2Score = 0;
-        updateTotalScore();
-      };
       r2BtnReplay.addEventListener('click', resetRound2);
       r2BtnNextRound.addEventListener('click', () => {
         r2SummaryOverlay.classList.remove('is-open');
@@ -6670,10 +6120,6 @@
       btnHelp.addEventListener('click', () => helpModal.classList.add('open'));
       btnCloseHelp.addEventListener('click', () => helpModal.classList.remove('open'));
       btnReset.addEventListener('click', initGame);
-      window.resetRound3All = function () {
-        initGame();
-        if (typeof window.setRound3Score === 'function') window.setRound3Score(0);
-      };
       btnPlayAgain.addEventListener('click', initGame);
 
       const r3NextBtn = document.getElementById('r3-btn-next-round');
@@ -7324,213 +6770,6 @@
         }, 1050);
       }
 
-      const DEFAULT_GOOGLE_SCRIPT_URL = '';
-      const LOCAL_LB_KEY = 'ntdlx_leaderboard_records';
-      const GS_URL_KEY = 'ntdlx_gs_url';
-      let hasSubmittedCurrentRun = false;
-      let lastRunRecord = null;
-
-      const GS_SAMPLE_CODE = `function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName('KetQua_NongTrai') || ss.insertSheet('KetQua_NongTrai');
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(['Thời gian nộp', 'Họ và tên', 'Lớp', 'Vòng 1', 'Vòng 2', 'Vòng 3', 'Vòng 4', 'Tổng điểm', 'Thời gian (giây)', 'Thời gian (MM:SS)']);
-  }
-  var data = JSON.parse(e.postData.contents);
-  sheet.appendRow([
-    new Date(),
-    data.hoTen || '',
-    data.lop || '',
-    Number(data.v1) || 0,
-    Number(data.v2) || 0,
-    Number(data.v3) || 0,
-    Number(data.v4) || 0,
-    Number(data.tongDiem) || 0,
-    Number(data.thoiGianGiay) || 0,
-    data.thoiGianText || '00:00'
-  ]);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
-}
-
-function doGet(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName('KetQua_NongTrai');
-  if (!sheet || sheet.getLastRow() < 2) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, leaderboard: [] })).setMimeType(ContentService.MimeType.JSON);
-  }
-  var rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, 10).getValues();
-  var list = rows.map(function(r, idx) {
-    return {
-      hoTen: String(r[1] || 'Học sinh'),
-      lop: String(r[2] || ''),
-      tongDiem: Number(r[7]) || 0,
-      thoiGianGiay: Number(r[8]) || 0,
-      thoiGianText: String(r[9] || '00:00'),
-      ts: r[0] ? new Date(r[0]).getTime() : idx
-    };
-  });
-  list.sort(function(a, b) {
-    if (b.tongDiem !== a.tongDiem) return b.tongDiem - a.tongDiem;
-    if (a.thoiGianGiay !== b.thoiGianGiay) return a.thoiGianGiay - b.thoiGianGiay;
-    return a.ts - b.ts;
-  });
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, leaderboard: list })).setMimeType(ContentService.MimeType.JSON);
-}`;
-
-      function getGoogleScriptUrl() {
-        try {
-          return (localStorage.getItem(GS_URL_KEY) || DEFAULT_GOOGLE_SCRIPT_URL).trim();
-        } catch (e) {
-          return DEFAULT_GOOGLE_SCRIPT_URL;
-        }
-      }
-
-      function getLocalLeaderboard() {
-        try {
-          const raw = localStorage.getItem(LOCAL_LB_KEY);
-          const arr = raw ? JSON.parse(raw) : [];
-          return Array.isArray(arr) ? arr : [];
-        } catch (e) {
-          return [];
-        }
-      }
-
-      function saveLocalRecord(rec) {
-        try {
-          const arr = getLocalLeaderboard();
-          arr.push(rec);
-          localStorage.setItem(LOCAL_LB_KEY, JSON.stringify(arr));
-        } catch (e) {}
-      }
-
-      function sortLeaderboard(list) {
-        return [...list].sort((a, b) => {
-          const scoreDiff = (Number(b.tongDiem) || 0) - (Number(a.tongDiem) || 0);
-          if (scoreDiff !== 0) return scoreDiff;
-          const timeDiff = (Number(a.thoiGianGiay) || 0) - (Number(b.thoiGianGiay) || 0);
-          if (timeDiff !== 0) return timeDiff;
-          return (Number(a.ts) || 0) - (Number(b.ts) || 0);
-        });
-      }
-
-      function fmtSec(sec) {
-        if (typeof window.fmtGlobalTimer === 'function') return window.fmtGlobalTimer(sec);
-        const m = Math.floor(sec / 60);
-        const r = sec % 60;
-        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
-      }
-
-      async function submitResultToSheet(rec) {
-        const statusBar = document.getElementById('r4-sheetStatus');
-        const statusText = document.getElementById('r4-sheetStatusText');
-        const cfgBtn = document.getElementById('r4-btnOpenSheetConfig');
-        const isTeacher = new URLSearchParams(window.location.search).get('teacher') === '1';
-        const gsUrl = getGoogleScriptUrl();
-
-        if (!gsUrl) {
-          if (statusBar) statusBar.className = 'sheet-status-bar is-warn';
-          if (statusText) statusText.textContent = '💾 Đã lưu tạm trên máy (chưa gắn link Google Sheet).';
-          if (cfgBtn) cfgBtn.style.display = 'inline-block';
-          return;
-        }
-
-        if (cfgBtn) cfgBtn.style.display = isTeacher ? 'inline-block' : 'none';
-        if (statusBar) statusBar.className = 'sheet-status-bar';
-        if (statusText) statusText.textContent = '⏳ Đang lưu kết quả về Google Sheet...';
-
-        try {
-          const res = await fetch(gsUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(rec)
-          });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          if (statusBar) statusBar.className = 'sheet-status-bar is-ok';
-          if (statusText) statusText.textContent = '☁️ Đã lưu kết quả về Google Sheet thành công!';
-        } catch (err) {
-          if (statusBar) statusBar.className = 'sheet-status-bar is-warn';
-          if (statusText) statusText.textContent = '⚠️ Chưa kết nối được Google Sheet — đã lưu tạm trên máy.';
-        }
-      }
-
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, (ch) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[ch]));
-      }
-
-      async function renderPodiumModal() {
-        const podiumModal = document.getElementById('r4-podiumModal');
-        const stageEl = document.getElementById('r4-podiumStage');
-        const myRankEl = document.getElementById('r4-podiumMyRank');
-        podiumModal.classList.add('open');
-
-        let list = getLocalLeaderboard();
-        const gsUrl = getGoogleScriptUrl();
-        if (gsUrl) {
-          myRankEl.textContent = '⏳ Đang tải Bảng Vinh Danh từ Google Sheet...';
-          try {
-            const sep = gsUrl.includes('?') ? '&' : '?';
-            const res = await fetch(`${gsUrl}${sep}action=leaderboard&t=${Date.now()}`);
-            const json = await res.json();
-            if (json && Array.isArray(json.leaderboard) && json.leaderboard.length > 0) {
-              list = json.leaderboard;
-            }
-          } catch (e) {}
-        }
-
-        const sorted = sortLeaderboard(list);
-        const top3 = [0, 1, 2].map((i) => sorted[i] || null);
-        const medals = ['🥇', '🥈', '🥉'];
-        const labels = ['Hạng 1', 'Hạng 2', 'Hạng 3'];
-        const classes = ['rank-1', 'rank-2', 'rank-3'];
-
-        stageEl.innerHTML = [0, 1, 2].map((i) => {
-          const item = top3[i];
-          if (!item) {
-            return `
-              <div class="podium-col ${classes[i]}" style="opacity:0.65;">
-                <div class="podium-medal">${medals[i]}</div>
-                <div class="podium-rank-label">${labels[i]}</div>
-                <div class="podium-name">Chưa có HS</div>
-                <div class="podium-class">—</div>
-                <div class="podium-metrics">
-                  <span>-- ⭐</span>
-                  <span>⏱️ --:--</span>
-                </div>
-              </div>`;
-          }
-          return `
-            <div class="podium-col ${classes[i]}">
-              <div class="podium-medal">${medals[i]}</div>
-              <div class="podium-rank-label">${labels[i]}</div>
-              <div class="podium-name">${escapeHtml(item.hoTen)}</div>
-              <div class="podium-class">Lớp: ${escapeHtml(item.lop || '—')}</div>
-              <div class="podium-metrics">
-                <span>${Number(item.tongDiem) || 0} ⭐</span>
-                <span>⏱️ ${escapeHtml(item.thoiGianText || fmtSec(item.thoiGianGiay || 0))}</span>
-              </div>
-            </div>`;
-        }).join('');
-
-        if (lastRunRecord) {
-          const myIdx = sorted.findIndex((x) =>
-            x.hoTen === lastRunRecord.hoTen &&
-            x.lop === lastRunRecord.lop &&
-            Number(x.tongDiem) === Number(lastRunRecord.tongDiem) &&
-            Number(x.thoiGianGiay) === Number(lastRunRecord.thoiGianGiay)
-          );
-          const rankNum = myIdx >= 0 ? myIdx + 1 : sorted.length;
-          myRankEl.innerHTML = `👤 <strong>${escapeHtml(lastRunRecord.hoTen)}</strong> (${escapeHtml(lastRunRecord.lop)}) — Hạng hiện tại: <strong>#${rankNum}</strong> / ${sorted.length} lượt • Điểm: <strong>${lastRunRecord.tongDiem} ⭐</strong> • Thời gian: <strong>${lastRunRecord.thoiGianText}</strong>`;
-        } else {
-          myRankEl.textContent = `Tổng số lượt đã ghi nhận: ${sorted.length}`;
-        }
-
-        try {
-          confetti({ particleCount: 95, spread: 80, origin: { y: 0.55 } });
-        } catch (e) {}
-      }
-
       function showWinModal(fromTimeout = false) {
         if (!fromTimeout && typeof window.markRoundPassed === 'function') window.markRoundPassed(4);
         const live = (typeof window.getAllRoundScores === 'function') ? window.getAllRoundScores() : { r1: 0, r2: 0, r3: 0, r4: score };
@@ -7549,34 +6788,9 @@ function doGet(e) {
         document.getElementById('r4-ptsV4').textContent = statuses[4] === 'failed' ? `${score} ⭐ (Hết giờ)` : `${score} ⭐`;
 
         const total = s1 + s2 + s3 + score;
-        const totalTimeSec = typeof window.getTotalElapsedSeconds === 'function' ? window.getTotalElapsedSeconds() : 0;
-        const totalTimeText = fmtSec(totalTimeSec);
-
         document.getElementById('r4-winTotalScore').textContent = `Tổng: ${total} ⭐`;
-        const timeEl = document.getElementById('r4-winTotalTime');
-        if (timeEl) timeEl.textContent = `⏱️ Tổng thời gian: ${totalTimeText}`;
         document.getElementById('r4-winBadge').textContent = BADGES[BADGES.length - 1];
         winModal.classList.add('open');
-
-        if (!hasSubmittedCurrentRun) {
-          hasSubmittedCurrentRun = true;
-          const hoTen = (document.getElementById('display-name')?.textContent || '').trim() || 'Học sinh';
-          const lop = (document.getElementById('display-class')?.textContent || '').trim() || 'Chưa rõ';
-          lastRunRecord = {
-            hoTen,
-            lop,
-            v1: s1,
-            v2: s2,
-            v3: s3,
-            v4: score,
-            tongDiem: total,
-            thoiGianGiay: totalTimeSec,
-            thoiGianText: totalTimeText,
-            ts: Date.now()
-          };
-          saveLocalRecord(lastRunRecord);
-          submitResultToSheet(lastRunRecord);
-        }
       }
       window.showR4FinalSummary = function () { showWinModal(true); };
 
@@ -7607,73 +6821,18 @@ function doGet(e) {
       btnCloseHelp.addEventListener('click', () => helpModal.classList.remove('open'));
       btnReset.addEventListener('click', initGame);
       function restartFromBeginning() {
-        hasSubmittedCurrentRun = false;
-        lastRunRecord = null;
         try {
           localStorage.removeItem('ntdlx_v1_score');
           localStorage.removeItem('ntdlx_v2_score');
           localStorage.removeItem('ntdlx_v3_score');
           localStorage.removeItem('ntdlx_v4_score');
         } catch (e) {}
-        document.getElementById('r4-podiumModal').classList.remove('open');
-        document.getElementById('r4-sheetConfigModal').classList.remove('open');
         if (typeof window.resetAllRoundTimers === 'function') window.resetAllRoundTimers();
-        if (typeof window.resetRound1All === 'function') window.resetRound1All();
-        if (typeof window.resetRound2All === 'function') window.resetRound2All();
-        if (typeof window.resetRound3All === 'function') window.resetRound3All();
         initGame();
-        if (typeof window.setRound4Score === 'function') window.setRound4Score(0);
         if (typeof window.goToRound1FromR4 === 'function') window.goToRound1FromR4();
       }
       btnRestartAll.addEventListener('click', restartFromBeginning);
       btnBackToStart.addEventListener('click', restartFromBeginning);
-      document.getElementById('r4-btnPodiumRestart').addEventListener('click', restartFromBeginning);
-      document.getElementById('r4-btnOpenPodium').addEventListener('click', () => {
-        winModal.classList.remove('open');
-        renderPodiumModal();
-      });
-      document.getElementById('r4-btnBackToSummary').addEventListener('click', () => {
-        document.getElementById('r4-podiumModal').classList.remove('open');
-        winModal.classList.add('open');
-      });
-      document.getElementById('r4-btnRefreshPodium').addEventListener('click', renderPodiumModal);
-
-      const sheetCfgModal = document.getElementById('r4-sheetConfigModal');
-      const gsUrlInput = document.getElementById('r4-gsUrlInput');
-      document.getElementById('r4-gsCodeSample').textContent = GS_SAMPLE_CODE;
-      document.getElementById('r4-btnOpenSheetConfig').addEventListener('click', () => {
-        gsUrlInput.value = getGoogleScriptUrl();
-        sheetCfgModal.classList.add('open');
-      });
-      document.getElementById('r4-btnCloseSheetCfg').addEventListener('click', () => {
-        sheetCfgModal.classList.remove('open');
-      });
-      document.getElementById('r4-btnSaveGsUrl').addEventListener('click', () => {
-        const val = gsUrlInput.value.trim();
-        try {
-          if (val) localStorage.setItem(GS_URL_KEY, val);
-          else localStorage.removeItem(GS_URL_KEY);
-        } catch (e) {}
-        sheetCfgModal.classList.remove('open');
-        if (lastRunRecord) submitResultToSheet(lastRunRecord);
-      });
-      document.getElementById('r4-btnCopyGsCode').addEventListener('click', () => {
-        const txt = GS_SAMPLE_CODE;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(() => {});
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = txt;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          ta.remove();
-        }
-        document.getElementById('r4-btnCopyGsCode').textContent = '✅ Đã sao chép mã Code.gs';
-        setTimeout(() => {
-          document.getElementById('r4-btnCopyGsCode').textContent = '📋 Sao chép mã Code.gs';
-        }, 2000);
-      });
       btnExitGame.addEventListener('click', () => {
         winModal.classList.remove('open');
         exitModal.classList.add('open');
@@ -7773,232 +6932,6 @@ function doGet(e) {
 
       initGame();
     
-    })();
-  </script>
-
-  <script>
-    (function () {
-      const LOCAL_LB_KEY = 'ntdlx_leaderboard_records';
-      const GS_URL_KEY = 'ntdlx_gs_url';
-
-      const screenLogin = document.getElementById('screen-login');
-      const screenTeacher = document.getElementById('screen-teacher-podium');
-      const podiumStage = document.getElementById('tp-podium-stage');
-      const tableBody = document.getElementById('tp-table-body');
-      const statusText = document.getElementById('tp-status-text');
-      const totalCountEl = document.getElementById('tp-total-count');
-      const classFilter = document.getElementById('tp-class-filter');
-      const btnRefresh = document.getElementById('tp-btn-refresh');
-      const btnBack = document.getElementById('tp-btn-back');
-      const btnClearLocal = document.getElementById('tp-btn-clear-local');
-      const btnSheetCfg = document.getElementById('tp-btn-sheet-cfg');
-      const sheetModal = document.getElementById('tp-sheet-modal');
-      const gsInput = document.getElementById('tp-gs-input');
-      const btnCloseSheet = document.getElementById('tp-btn-close-sheet');
-      const btnSaveSheet = document.getElementById('tp-btn-save-sheet');
-      const teacherNameEl = document.getElementById('tp-teacher-name');
-      const teacherClassEl = document.getElementById('tp-teacher-class');
-
-      let cachedList = [];
-      let clearConfirmArmed = false;
-      let clearConfirmTimer = null;
-
-      function esc(str) {
-        return String(str || '').replace(/[&<>"']/g, (ch) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[ch]));
-      }
-
-      function fmtTime(sec) {
-        const n = Math.max(0, Number(sec) || 0);
-        const m = Math.floor(n / 60);
-        const r = n % 60;
-        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
-      }
-
-      function getGsUrl() {
-        try { return (localStorage.getItem(GS_URL_KEY) || '').trim(); } catch (e) { return ''; }
-      }
-
-      function getLocalList() {
-        try {
-          const raw = localStorage.getItem(LOCAL_LB_KEY);
-          const arr = raw ? JSON.parse(raw) : [];
-          return Array.isArray(arr) ? arr : [];
-        } catch (e) { return []; }
-      }
-
-      function sortRecords(list) {
-        return [...list].sort((a, b) => {
-          const sDiff = (Number(b.tongDiem) || 0) - (Number(a.tongDiem) || 0);
-          if (sDiff !== 0) return sDiff;
-          const tDiff = (Number(a.thoiGianGiay) || 0) - (Number(b.thoiGianGiay) || 0);
-          if (tDiff !== 0) return tDiff;
-          return (Number(a.ts) || 0) - (Number(b.ts) || 0);
-        });
-      }
-
-      function populateClassFilter(list) {
-        const currentVal = classFilter.value || 'ALL';
-        const classes = Array.from(new Set(list.map((r) => String(r.lop || '').trim()).filter(Boolean))).sort();
-        classFilter.innerHTML = '<option value="ALL">Tất cả các lớp</option>' +
-          classes.map((c) => `<option value="${esc(c)}">Lớp ${esc(c)}</option>`).join('');
-        classFilter.value = classes.includes(currentVal) ? currentVal : 'ALL';
-      }
-
-      function renderView() {
-        const selectedClass = classFilter.value || 'ALL';
-        const filtered = selectedClass === 'ALL'
-          ? cachedList
-          : cachedList.filter((r) => String(r.lop || '').trim() === selectedClass);
-        const sorted = sortRecords(filtered);
-
-        totalCountEl.textContent = `Tổng: ${sorted.length} lượt`;
-
-        // Podium visual order: Rank 2 (left), Rank 1 (center), Rank 3 (right)
-        const podiumOrder = [
-          { idx: 1, medal: '🥈', label: 'Hạng 2', cls: 'rank-2' },
-          { idx: 0, medal: '🥇', label: 'Hạng 1 👑', cls: 'rank-1' },
-          { idx: 2, medal: '🥉', label: 'Hạng 3', cls: 'rank-3' }
-        ];
-
-        podiumStage.innerHTML = podiumOrder.map((slot) => {
-          const item = sorted[slot.idx];
-          if (!item) {
-            return `
-              <div class="tp-podium-col ${slot.cls}" style="opacity:0.68;">
-                <div class="tp-medal">${slot.medal}</div>
-                <div class="tp-rank-lbl">${slot.label}</div>
-                <div class="tp-name">Chưa có học sinh</div>
-                <div class="tp-class">—</div>
-                <div class="tp-metrics">
-                  <span class="tp-metric-chip">-- ⭐</span>
-                  <span class="tp-metric-chip">⏱️ --:--</span>
-                </div>
-              </div>`;
-          }
-          return `
-            <div class="tp-podium-col ${slot.cls}">
-              <div class="tp-medal">${slot.medal}</div>
-              <div class="tp-rank-lbl">${slot.label}</div>
-              <div class="tp-name">${esc(item.hoTen)}</div>
-              <div class="tp-class">Lớp: ${esc(item.lop || '—')}</div>
-              <div class="tp-metrics">
-                <span class="tp-metric-chip">${Number(item.tongDiem) || 0} ⭐</span>
-                <span class="tp-metric-chip">⏱️ ${esc(item.thoiGianText || fmtTime(item.thoiGianGiay))}</span>
-              </div>
-            </div>`;
-        }).join('');
-
-        if (sorted.length === 0) {
-          tableBody.innerHTML = `
-            <tr>
-              <td colspan="5" style="text-align:center; padding:22px; color:#64748b;">
-                Chưa có kết quả nào được ghi nhận. Khi học sinh hoàn thành 4 vòng hoặc khi kết nối Google Sheet, danh sách sẽ hiển thị tại đây.
-              </td>
-            </tr>`;
-        } else {
-          tableBody.innerHTML = sorted.map((item, i) => {
-            const rankBadge = i === 0 ? '🥇 #1' : i === 1 ? '🥈 #2' : i === 2 ? '🥉 #3' : `#${i + 1}`;
-            return `
-              <tr>
-                <td><strong>${rankBadge}</strong></td>
-                <td><strong>${esc(item.hoTen)}</strong></td>
-                <td>${esc(item.lop || '—')}</td>
-                <td style="color:#d97706;"><strong>${Number(item.tongDiem) || 0} ⭐</strong></td>
-                <td>⏱️ ${esc(item.thoiGianText || fmtTime(item.thoiGianGiay))}</td>
-              </tr>`;
-          }).join('');
-        }
-      }
-
-      async function loadDataAndRender() {
-        let list = getLocalList();
-        const gsUrl = getGsUrl();
-        if (gsUrl) {
-          statusText.textContent = '⏳ Đang tải bảng vinh danh mới nhất từ Google Sheet...';
-          try {
-            const sep = gsUrl.includes('?') ? '&' : '?';
-            const res = await fetch(`${gsUrl}${sep}action=leaderboard&t=${Date.now()}`);
-            const json = await res.json();
-            if (json && Array.isArray(json.leaderboard)) {
-              list = json.leaderboard;
-              statusText.textContent = '✅ Đang đồng bộ trực tiếp từ Google Sheet.';
-            } else {
-              statusText.textContent = '⚠️ Google Sheet chưa có dữ liệu — hiển thị dữ liệu lưu trên máy.';
-            }
-          } catch (e) {
-            statusText.textContent = '⚠️ Không thể tải từ Google Sheet — hiển thị dữ liệu lưu trên máy.';
-          }
-        } else {
-          statusText.textContent = '💾 Đang hiển thị dữ liệu lưu tạm trên máy (chưa cấu hình Google Sheet).';
-        }
-
-        cachedList = list;
-        populateClassFilter(cachedList);
-        renderView();
-      }
-
-      window.openTeacherPodium = function (name, cls) {
-        if (teacherNameEl) teacherNameEl.textContent = name || 'Phuong-GV';
-        if (teacherClassEl) teacherClassEl.textContent = cls || '10';
-        screenTeacher.classList.remove('hidden');
-        loadDataAndRender();
-        try {
-          if (typeof confetti === 'function') {
-            confetti({ particleCount: 100, spread: 85, origin: { y: 0.55 } });
-          }
-        } catch (e) {}
-      };
-
-      classFilter.addEventListener('change', renderView);
-      btnRefresh.addEventListener('click', loadDataAndRender);
-
-      btnBack.addEventListener('click', () => {
-        screenTeacher.classList.add('hidden');
-        screenLogin.classList.remove('hidden');
-      });
-
-      btnSheetCfg.addEventListener('click', () => {
-        gsInput.value = getGsUrl();
-        sheetModal.classList.add('is-open');
-      });
-
-      btnCloseSheet.addEventListener('click', () => {
-        sheetModal.classList.remove('is-open');
-      });
-
-      sheetModal.addEventListener('click', (e) => {
-        if (e.target === sheetModal) sheetModal.classList.remove('is-open');
-      });
-
-      btnSaveSheet.addEventListener('click', () => {
-        try {
-          localStorage.setItem(GS_URL_KEY, gsInput.value.trim());
-        } catch (e) {}
-        sheetModal.classList.remove('is-open');
-        loadDataAndRender();
-      });
-
-      btnClearLocal.addEventListener('click', () => {
-        if (!clearConfirmArmed) {
-          clearConfirmArmed = true;
-          btnClearLocal.textContent = '⚠️ Nhấn lần nữa để xác nhận xóa';
-          clearTimeout(clearConfirmTimer);
-          clearConfirmTimer = setTimeout(() => {
-            clearConfirmArmed = false;
-            btnClearLocal.textContent = '🗑️ Xóa dữ liệu lưu tạm';
-          }, 3000);
-          return;
-        }
-        clearConfirmArmed = false;
-        clearTimeout(clearConfirmTimer);
-        btnClearLocal.textContent = '🗑️ Xóa dữ liệu lưu tạm';
-        try {
-          localStorage.removeItem(LOCAL_LB_KEY);
-        } catch (e) {}
-        loadDataAndRender();
-      });
     })();
   </script>
 </body>
